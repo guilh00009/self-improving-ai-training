@@ -1,0 +1,59 @@
+{
+  "timestamp": "2025-11-22T22:46:21.184759",
+  "system_info": {
+    "platform": "Linux",
+    "platform_release": "6.14.0-1011-aws",
+    "python_version": "3.11.9"
+  },
+  "resources": {
+    "cpu_cores": 1,
+    "cpu_percent": 0.0,
+    "memory_total_gb": 7.7,
+    "memory_available_gb": 6.8,
+    "memory_percent": 11.5,
+    "disk_total_gb": 95.8,
+    "disk_available_gb": 77.6,
+    "disk_percent": 19.0
+  },
+  "gpu_status": {
+    "available": false,
+    "device_count": 0
+  },
+  "library_status": {
+    "transformers": true,
+    "torch": true,
+    "peft": true,
+    "pydantic": true,
+    "PIL": true,
+    "numpy": true,
+    "pandas": true,
+    "yaml": true,
+    "jinja2": true,
+    "playwright": true,
+    "beautifulsoup4": true
+  },
+  "project_structure": {
+    "src": true,
+    "src/modules": true,
+    "src/modules/data_acquisition": true,
+    "src/modules/model_management": true,
+    "src/modules/browser_interaction": false,
+    "src/modules/knowledge_integration": false,
+    "config": true,
+    "data": true,
+    "data/synthetic_ui_dataset": true,
+    "checkpoints": true,
+    "logs": true,
+    "docs": true
+  },
+  "config_files": {
+    "config/config.yaml": true,
+    "config/training_config.yaml": true
+  },
+  "dataset_files": {
+    "data/synthetic_ui_dataset/train.json": true,
+    "data/synthetic_ui_dataset/val.json": true,
+    "data/synthetic_ui_dataset/test.json": true,
+    "data/synthetic_ui_dataset/metadata.json": true
+  }
+}

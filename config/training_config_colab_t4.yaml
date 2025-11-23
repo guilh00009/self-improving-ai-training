@@ -1,0 +1,95 @@
+# T4 GPU Optimized Training Configuration for Samful 4B Model
+# Google Colab with 16GB VRAM
+# Designed for free Colab T4 GPU with constraints
+
+environment:
+  device: cuda  # Force CUDA for Colab
+  mixed_precision: true  # FP16 mixed precision for memory efficiency
+  seed: 42
+
+colab_t4:
+  batch_size: 4  # Conservative for 16GB T4 VRAM
+  gradient_accumulation_steps: 4  # Effective batch size = 16
+  learning_rate: 2e-5  # Conservative for LoRA fine-tuning
+  warmup_steps: 200
+  evaluation_interval: 50  # Evaluate every 50 steps
+  max_seq_length: 512
+  num_workers: 2  # Limited workers for Colab stability
+  pin_memory: true
+  prefetch_factor: 1
+  notes: "Optimized for T4 16GB VRAM in Google Colab. Expected: 2-4 iterations/min, ~100-200 min per 150 interactions, ~2-4 hours per full cycle"
+
+training:
+  num_epochs: 3
+  max_interactions: 150  # Default 150, can be less if convergence detected
+  convergence_patience: 15  # Early stop if no improvement for 15 iterations
+  convergence_threshold: 0.001  # Minimum improvement to reset patience counter
+
+optimizer:
+  name: AdamW
+  weight_decay: 1e-5
+  max_grad_norm: 1.0
+  betas: [0.9, 0.999]
+  eps: 1e-8
+
+scheduler:
+  type: cosine_with_warmup
+  num_warmup_steps: auto
+  num_training_steps: auto
+
+model:
+  name: Guilherme34/Samful
+  dtype: float16  # FP16 for GPU
+  use_gradient_checkpointing: true  # Critical for memory efficiency on T4
+  lora_config:
+    r: 8  # LoRA rank (8 is conservative for T4)
+    lora_alpha: 16  # Scaling factor (2x rank)
+    target_modules: ["q_proj", "v_proj"]  # Minimal targets for T4 memory
+    lora_dropout: 0.05
+    bias: none
+    task_type: CAUSAL_LM
+
+data:
+  train_dataset: /app/self_improving_ai_2153/data/synthetic_ui_dataset/train.json
+  val_dataset: /app/self_improving_ai_2153/data/synthetic_ui_dataset/val.json
+  test_dataset: /app/self_improving_ai_2153/data/synthetic_ui_dataset/test.json
+  max_seq_length: 512
+  preprocessing_num_workers: 2
+
+checkpoint:
+  save_strategy: steps
+  save_steps: 500  # Save every 500 steps (~25-30 min on T4)
+  save_total_limit: 3  # Keep only last 3 checkpoints to save Drive quota
+  checkpoint_dir: /content/drive/MyDrive/samful_checkpoints  # Google Drive path for Colab
+  resume_from_checkpoint: null
+
+logging:
+  log_level: INFO
+  logging_steps: 10
+  use_tensorboard: true
+  use_wandb: false
+
+early_stopping:
+  enabled: true
+  metric: eval_loss
+  patience: 3
+  greater_is_better: false
+
+memory_optimization:
+  enable_gradient_checkpointing: true
+  use_flash_attention: false  # Not available on T4
+  use_4bit_quantization: false  # Base model loaded in FP16
+  optimizer_8bit: true  # Use 8-bit optimizer to save memory
+
+colab_specific:
+  drive_integration: true
+  auto_checkpoint_drive: true
+  fallback_on_oom: true  # Enable automatic batch size reduction on OOM
+  gpu_memory_fraction: 0.95  # Use up to 95% of T4 VRAM
+
+phase_1:
+  name: UI Interaction Training
+  focus: Form filling, navigation, search, element interaction
+  target_metric: task_success_rate
+  target_threshold: 0.75
+  expected_duration_hours: 2.5

@@ -1,0 +1,1 @@
+"""Data acquisition module for web scraping and synthetic dataset generation."""

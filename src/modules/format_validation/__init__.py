@@ -1,0 +1,1 @@
+"""Format validation module for Jinja2 template preservation."""

@@ -1,0 +1,25 @@
+{
+  "checkpoint_id": "phase_1_initial",
+  "model_name": "nanochat",
+  "phase": "Phase 1: UI Interaction Training",
+  "interaction_count": 0,
+  "performance_metrics": {
+    "eval_loss": null,
+    "eval_accuracy": null,
+    "form_completion_rate": null,
+    "navigation_success_rate": null,
+    "search_accuracy": null,
+    "element_interaction_accuracy": null
+  },
+  "training_config": {
+    "batch_size": 4,
+    "learning_rate": 2e-05,
+    "num_epochs": 3,
+    "max_interactions": 150,
+    "optimizer": "AdamW",
+    "lora_r": 8
+  },
+  "timestamp": null,
+  "git_commit": "N/A",
+  "notes": "Template for checkpoint metadata. Replace values with actual checkpoint data."
+}

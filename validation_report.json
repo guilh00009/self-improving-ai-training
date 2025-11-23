@@ -1,0 +1,25 @@
+{
+  "timestamp": "2025-11-22T23:53:27.086281",
+  "components": {
+    "imports": "PASS",
+    "config_loading": "PASS",
+    "config_details": {
+      "batch_size": null,
+      "epochs": null,
+      "learning_rate": null
+    },
+    "dataset_generation": "FAIL",
+    "model_availability": "PASS",
+    "model_id": "Guilherme34/Samful",
+    "lora_trainer": "FAIL",
+    "checkpoint_manager": "FAIL",
+    "data_validation": "PASS",
+    "inference_readiness": "PASS"
+  },
+  "pipeline_status": "PARTIAL",
+  "errors": [
+    "Dataset error: cannot import name 'UIDatasetGenerator' from 'src.modules.data_acquisition.ui_dataset_generator' (/app/self_improving_ai_2153/src/modules/data_acquisition/ui_dataset_generator.py)",
+    "LoRA trainer error: cannot import name 'LoraTrainer' from 'src.modules.model_management.lora_trainer' (/app/self_improving_ai_2153/src/modules/model_management/lora_trainer.py)",
+    "Checkpoint error: CheckpointManager.__init__() got an unexpected keyword argument 'model_name'"
+  ]
+}

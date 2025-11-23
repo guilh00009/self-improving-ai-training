@@ -1,0 +1,38 @@
+models:
+  samful_id: Guilherme34/Samful
+  nanochat_id: Guilherme34/nanochat-retrained-pytorch-duplicated
+  ui_tars_id: ByteDance-Seed/UI-TARS-1.5-7B
+
+training:
+  batch_size: 4
+  learning_rate: 0.0002
+  num_epochs: 3
+  max_interactions_per_cycle: 150
+  lora_r: 8
+  lora_alpha: 16
+
+resources:
+  max_gpu_memory_gb: 24
+  max_ram_usage_gb: 8
+  device: auto
+
+browser:
+  headless: true
+  timeout_sec: 30
+  max_depth: 5
+  whitelisted_domains:
+    - example.com
+    - github.com
+    - huggingface.co
+
+data:
+  raw_data_dir: ./data/raw
+  processed_data_dir: ./data/processed
+  synthetic_dataset_dir: ./data/synthetic_ui_dataset
+  checkpoint_dir: ./checkpoints
+
+logging:
+  log_level: INFO
+  tensorboard_dir: ./logs/tensorboard
+  wandb_project: self-improving-ai
+  wandb_enabled: false

@@ -1,0 +1,49 @@
+{
+  "total_examples": 180,
+  "train_examples": 125,
+  "val_examples": 36,
+  "test_examples": 19,
+  "train_percentage": 69.4,
+  "val_percentage": 20.0,
+  "test_percentage": 10.6,
+  "action_types_distribution": {
+    "text_input": 100,
+    "dropdown_select": 50,
+    "checkbox_toggle": 50,
+    "button_click": 50,
+    "scroll_down": 45,
+    "click_link": 45,
+    "scroll_up": 45,
+    "type_search": 35,
+    "click_search_button": 35,
+    "scroll_results": 35,
+    "click_result": 35,
+    "hover_element": 50,
+    "click_element": 50,
+    "double_click_element": 50
+  },
+  "screenshot_stats": {
+    "shape": [
+      256,
+      256,
+      3
+    ],
+    "dtype": "uint8",
+    "value_range": [
+      0,
+      255
+    ]
+  },
+  "task_description_stats": {
+    "min_length": 29,
+    "max_length": 60,
+    "avg_length": 40.9
+  },
+  "action_sequence_stats": {
+    "min_length": 3,
+    "max_length": 5,
+    "avg_length": 3.8
+  },
+  "generation_timestamp": "2025-11-22T22:45:26.234886",
+  "random_seed": 42
+}

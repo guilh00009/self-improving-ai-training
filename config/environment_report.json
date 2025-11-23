@@ -1,0 +1,34 @@
+{
+  "timestamp": "validate_environment",
+  "cpu": {
+    "cores": 1,
+    "threads": 2,
+    "usage_percent": 1.0
+  },
+  "memory": {
+    "total_gb": 8.2239488,
+    "available_gb": 7.331590144,
+    "used_gb": 0.55451648,
+    "percent": 10.9
+  },
+  "disk": {
+    "total_gb": 102.888095744,
+    "available_gb": 83.508310016,
+    "used_gb": 19.363008512,
+    "percent": 18.8
+  },
+  "pytorch": {
+    "version": "2.9.1+cu128",
+    "cuda_available": false,
+    "cuda_device_count": 0
+  },
+  "transformers": {
+    "version": "4.55.3"
+  },
+  "peft": {
+    "version": "0.18.0"
+  },
+  "playwright": {
+    "available": true
+  }
+}
